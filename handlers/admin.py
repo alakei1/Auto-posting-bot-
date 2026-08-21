@@ -1,9 +1,6 @@
-# handlers/admin.py
-
 import logging
-import random
 from datetime import datetime
-from aiogram import types, F
+from aiogram import F
 from aiogram.filters import Command
 from aiogram.types import Message, CallbackQuery
 from loader import dp, bot
@@ -43,7 +40,7 @@ def truncate_content(content: str, max_len: int = 3500) -> str:
 async def generate_post(message: Message):
     global post_counter
 
-    topic = message.text.replace("/generate", "").strip()
+    topic : str | None = message.text.replace("/generate", "").strip()
     if not topic:
         topic = None
 

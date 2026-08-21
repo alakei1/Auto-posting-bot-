@@ -24,7 +24,7 @@ def init_scheduler(bot, dp):
 
     scheduler = AsyncIOScheduler()
 
-    async def auto_generate_post(topic: str = None):
+    async def auto_generate_post(topic: str | None= None):
         """Автоматическая генерация поста"""
         global post_counter, pending_posts
 
